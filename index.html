@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Skill — Enlaces</title>
+  <meta name="description" content="Centro de enlaces oficiales de Pro Skill." />
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <meta property="og:title" content="Pro Skill" />
+  <meta property="og:description" content="Centro de enlaces oficiales de Pro Skill." />
+  <meta property="og:image" content="./1.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       PLANTILLA MAESTRA PRO SKILL — LANDING DE ENLACES
+       Fondo blanco liso + pelotitas azules (estilo Antigravity)
+       Elementos en violeta con borde verde (reposo) -> azul neón (hover)
+       ============================================================ */
+    :root {
+      --fondo: #ffffff;
+      --texto: #09090b;
+
+      /* Violetas de marca */
+      --violeta-card-1: #5b21b6;
+      --violeta-card-2: #3b0764;
+      --violeta-pro-1: #6d28d9;
+      --violeta-pro-2: #1e1b4b;
+
+      /* Verdes / Lima de marca */
+      --lima-viva: #baff3c;
+      --lima-brillo: #cbff66;
+
+      /* Azules (pelotitas y hover neón) */
+      --azul-neon: #00e5ff;
+
+      /* Bordes de estado */
+      --borde-verde-reposo: rgba(132, 204, 22, 0.78);
+      --borde-azul-hover: rgba(0, 229, 255, 0.95);
+
+      /* Tipografías de marca */
+      --font-logo: "Fredoka", "Baloo 2", "Arial Rounded MT Bold", sans-serif;
+      --font-texto: "Barlow", system-ui, -apple-system, sans-serif;
+
+      --ease-c3: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--fondo);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--fondo);
+      color: var(--texto);
+      font-family: var(--font-texto);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fondo animado de pelotitas azules */
+    .c3-bg-dots {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .c3-page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ============================================================
+       1. BARRA SUPERIOR DE REDES SOCIALES
+       ============================================================ */
+    .c3-social-bar-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 18px 16px;
+    }
+
+    .c3-social-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(76, 29, 149, 0.96), rgba(59, 7, 100, 0.96));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 100px;
+      border: 1.5px solid var(--borde-verde-reposo);
+      box-shadow: 0 10px 26px rgba(59, 7, 100, 0.22);
+      transition: border-color 0.35s var(--ease-c3), box-shadow 0.35s var(--ease-c3);
+    }
+
+    .c3-social-bar:hover {
+      border-color: var(--borde-azul-hover);
+      box-shadow: 0 12px 30px rgba(0, 229, 255, 0.22);
+    }
+
+    .c3-social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(186, 255, 60, 0.45);
+      text-decoration: none;
+      transition: transform 0.3s var(--ease-c3), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .c3-social-link svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+    }
+
+    .c3-social-link:hover {
+      transform: translateY(-2px) scale(1.06);
+      background: var(--lima-viva);
+      color: #050802;
+      border-color: var(--borde-azul-hover);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.55);
+    }
+
+    .c3-social-link:active {
+      transform: scale(0.94);
+    }
+
+    /* ============================================================
+       2. PRIMERA IMAGEN PRINCIPAL (ANCHO COMPLETO, SIN MÁRGENES)
+       ============================================================ */
+    .c3-banner-full {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      display: block;
+      line-height: 0;
+    }
+
+    .c3-banner-full img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* ============================================================
+       3. TRES BOTONES PRINCIPALES
+       ============================================================ */
+    .c3-actions-section {
+      width: 100%;
+      max-width: 540px;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    .c3-action-btn {
+      position: relative;
+      width: 100%;
+      min-height: 64px;
+      padding: 16px 28px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      font-family: var(--font-logo);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.35s var(--ease-c3), border-color 0.35s var(--ease-c3), box-shadow 0.35s var(--ease-c3), background 0.35s ease;
+    }
+
+    /* Botón 1 — Clonar videos (Acento Lima + Violeta/Azul) */
+    .c3-action-btn--clone {
+      background: linear-gradient(135deg, var(--lima-viva), #9ae619);
+      color: #050802;
+      border: 2px solid #00b4f0;
+      box-shadow: 0 12px 28px rgba(0, 180, 240, 0.22);
+    }
+
+    .c3-action-btn--clone:hover {
+      background: linear-gradient(135deg, var(--lima-brillo), var(--lima-viva));
+      border-color: var(--violeta-card-1);
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 18px 36px rgba(91, 33, 182, 0.28);
+    }
+
+    /* Botón 2 — Pro Skill (Violeta oficial + Borde verde -> Azul neón) */
+    .c3-action-btn--proskill {
+      background: linear-gradient(145deg, var(--violeta-pro-1), var(--violeta-pro-2));
+      color: var(--lima-viva);
+      border: 2px solid var(--borde-verde-reposo);
+      box-shadow: 0 14px 32px rgba(59, 7, 100, 0.24);
+    }
+
+    .c3-action-btn--proskill:hover {
+      border-color: var(--borde-azul-hover);
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(0, 229, 255, 0.32), 0 10px 24px rgba(59, 7, 100, 0.24);
+    }
+
+    /* Botón 3 — Próximamente (Mismo estilo visual, sin enlace) */
+    .c3-action-btn--soon {
+      background: linear-gradient(145deg, var(--violeta-card-1), var(--violeta-card-2));
+      color: #ffffff;
+      border: 2px solid var(--borde-verde-reposo);
+      box-shadow: 0 14px 32px rgba(59, 7, 100, 0.22);
+    }
+
+    .c3-action-btn--soon:hover {
+      border-color: var(--borde-azul-hover);
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 18px 40px rgba(0, 229, 255, 0.28), 0 10px 24px rgba(59, 7, 100, 0.22);
+    }
+
+    /* Animación discreta al hacer clic */
+    .c3-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ============================================================
+       4. SEGUNDA IMAGEN INFERIOR (ANCHO COMPLETO, ENLACE YOUTUBE)
+       ============================================================ */
+    .c3-bottom-link {
+      width: 100%;
+      display: block;
+      line-height: 0;
+      text-decoration: none;
+    }
+
+    .c3-bottom-link img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* ============================================================
+       RESPONSIVE MÓVIL
+       ============================================================ */
+    @media (max-width: 600px) {
+      .c3-social-bar-wrap {
+        padding: 14px 12px;
+      }
+
+      .c3-social-bar {
+        gap: 12px;
+        padding: 7px 14px;
+      }
+
+      .c3-social-link {
+        width: 42px;
+        height: 42px;
+      }
+
+      .c3-actions-section {
+        padding: 28px 18px;
+        gap: 14px;
+      }
+
+      .c3-action-btn {
+        min-height: 62px;
+        font-size: 1.22rem;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo animado de pelotitas azules (Plantilla Maestra) -->
+  <canvas class="c3-bg-dots" id="agDots" aria-hidden="true"></canvas>
+
+  <main class="c3-page">
+    <!-- ==========================================================
+         1. BARRA SUPERIOR DE REDES SOCIALES
+         REEMPLAZAR: Enlaces de redes sociales en href=""
+         ========================================================== -->
+    <header class="c3-social-bar-wrap">
+      <nav class="c3-social-bar" aria-label="Redes sociales">
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/skillpro.3d/"
+          class="c3-social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          title="Instagram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+          </svg>
+        </a>
+
+        <!-- TikTok -->
+        <a
+          href="https://www.tiktok.com/@proskill.3d?lang=es"
+          class="c3-social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="TikTok"
+          title="TikTok"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
+          </svg>
+        </a>
+
+        <!-- YouTube -->
+        <a
+          href="https://www.youtube.com/channel/UCQFMV9FT9zlZxXX56BD0upw/?sub_confirmation=1"
+          class="c3-social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+          title="YouTube"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.81ZM9.54 15.57V8.43L15.82 12l-6.28 3.57Z" />
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a
+          href="https://www.facebook.com/proskill.3d/"
+          class="c3-social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+          title="Facebook"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.96c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.91 1.42-3.91 4.02V11H7.7v3h2.65v8h3.15Z" />
+          </svg>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ==========================================================
+         2. PRIMERA IMAGEN PRINCIPAL (IMAGEN 1)
+         REEMPLAZAR: Cambiar src="./1.jpg" por tu imagen principal
+         ========================================================== -->
+    <div class="c3-banner-full">
+      <img
+        src="./1.jpg"
+        alt="Pro Skill — Modo Fácil"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+
+    <!-- ==========================================================
+         3. TRES BOTONES PRINCIPALES
+         ========================================================== -->
+    <section class="c3-actions-section" aria-label="Enlaces principales">
+      <!-- BOTÓN 1 — CLONAR VIDEOS -->
+      <a
+        href="https://recursos3d.vercel.app/"
+        class="c3-action-btn c3-action-btn--clone"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Clonar videos
+      </a>
+
+      <!-- BOTÓN 2 — PRO SKILL -->
+      <a
+        href="https://3dshop-eight.vercel.app/"
+        class="c3-action-btn c3-action-btn--proskill"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Pro Skill
+      </a>
+
+      <!-- BOTÓN 3 — PRÓXIMAMENTE (sin enlace) -->
+      <button
+        type="button"
+        class="c3-action-btn c3-action-btn--soon"
+      >
+        Próximamente
+      </button>
+    </section>
+
+    <!-- ==========================================================
+         4. SEGUNDA IMAGEN INFERIOR (IMAGEN 2)
+         REEMPLAZAR: Cambiar src="./2.jpg" o href="" si lo deseas
+         ========================================================== -->
+    <a
+      href="https://www.youtube.com/channel/UCQFMV9FT9zlZxXX56BD0upw/?sub_confirmation=1"
+      class="c3-bottom-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Suscríbete a mi canal de YouTube"
+    >
+      <img
+        src="./2.jpg"
+        alt="Suscríbete a mi canal de YouTube"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("agDots");
+      if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dots = [];
+      const bluePalette = [
+        "rgba(37, 99, 235, 0.32)",
+        "rgba(59, 130, 246, 0.26)",
+        "rgba(14, 165, 233, 0.28)"
+      ];
+
+      function initDots() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = w < 640 ? 24 : 42;
+        dots = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.8 + Math.random() * 2.8,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: (Math.random() - 0.5) * 0.32,
+          color: bluePalette[Math.floor(Math.random() * bluePalette.length)]
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.x < -10) d.x = w + 10;
+          if (d.x > w + 10) d.x = -10;
+          if (d.y < -10) d.y = h + 10;
+          if (d.y > h + 10) d.y = -10;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = d.color;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      initDots();
+      draw();
+      window.addEventListener("resize", initDots);
+    })();
+  </script>
+</body>
+</html>
